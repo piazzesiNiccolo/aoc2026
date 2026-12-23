@@ -13,6 +13,12 @@
   (str/split-lines blob))
 
 
+(defn flip
+  "Apply a function f with reverse argument list"
+  [f]
+  (fn [& xs]
+    (apply f (reverse xs))))
+
 (defn file-to-lines
   [path fn]
   (->> path
